@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Espresso & Smoked Basalt */
+  --color-espresso: #120F0D;
+  --color-espresso-soft: #1A1512;
+  --color-espresso-line: #332922;
+
+  /* Warm Travertine & Linen Paper */
+  --color-travertine: #F2ECE2;
+  --color-travertine-soft: #E8DFD1;
+  --color-travertine-line: #CFC2AE;
+
+  /* Refined Ink & Flour */
+  --color-ink: #1B1613;
+  --color-ink-muted: #5B5046;
+  --color-flour: #F2ECE2;
+  --color-flour-muted: #C4B8A8;
+
+  /* Brushed Antique Brass */
+  --color-brass: #B5915A;
+  --color-brass-dark: #8A6A3B;
+  --color-brass-soft: #D1B585;
+
+  /* Deep San Marzano Crimson */
+  --color-crimson: #9E281B;
+  --color-crimson-hover: #7F1F15;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+    background-color: #120F0D;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Tactile Fabriano cotton-paper finish on warm travertine sections */
+.paper-grain {
+  background-color: #F2ECE2;
+  background-image:
+    radial-gradient(rgba(138, 106, 59, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(27, 22, 19, 0.025) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Subtle smoked-linen texture on dark espresso sections */
+.espresso-grain {
+  background-color: #120F0D;
+  background-image:
+    radial-gradient(rgba(181, 145, 90, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(26, 21, 18, 0.5) 0%, rgba(18, 15, 13, 0.9) 100%);
+  background-size: 32px 32px, 100% 100%;
+}
+
+/* Classic Italian printed menu dotted leader line */
+.menu-leader {
+  background-image: radial-gradient(circle, rgba(138, 106, 59, 0.55) 1px, transparent 1.15px);
+  background-position: bottom 5px left 0;
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 32s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ring-expand {
+  animation: ring-expand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-slow,
+  .animate-marquee,
+  .animate-ring-expand {
+    animation: none;
+  }
+}

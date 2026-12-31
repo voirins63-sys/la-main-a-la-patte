@@ -1,0 +1,6 @@
+{
+  "name": "La Main à la Pâte — Pizzeria Artisanale à Royat",
+  "description": "Pizzeria artisanale italienne à Royat (63). Pâte pétrie chaque jour, maturation lente, sauce tomate maison, ingrédients d’Italie et fromages d’Auvergne. Vente à emporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
