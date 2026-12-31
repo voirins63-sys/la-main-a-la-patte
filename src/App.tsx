@@ -12,6 +12,7 @@ import { ManifestoBand } from './components/ManifestoBand';
 import { MenuSection } from './components/MenuSection';
 import { PizzaModal } from './components/PizzaModal';
 import { PizzaOfTheMonth } from './components/PizzaOfTheMonth';
+import { Embers, PizzaSpin } from './components/Spectacle';
 import { ProvenanceSection } from './components/ProvenanceSection';
 import { MENU_ITEMS } from './data/menu';
 import type { CartItem, MenuItem, Supplement } from './types';
@@ -128,6 +129,8 @@ export default function App() {
         <main>
           <Hero />
           <ManifestoBand />
+          <PizzaSpin onCustomize={setCustomizingItem} />
+          <Embers />
           <PizzaOfTheMonth
             item={monthlySpecial}
             onQuickAdd={handleQuickAdd}

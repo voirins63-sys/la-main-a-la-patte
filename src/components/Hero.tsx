@@ -373,7 +373,7 @@ export function Hero() {
             <div
               role="group"
               aria-label="Gestes du pétrissage"
-              className="flex items-center gap-1 overflow-x-auto"
+              className="flex items-center gap-0 sm:gap-1 overflow-x-auto"
             >
               {KNEAD_SEQUENCE.map((step, idx) => {
                 const isActive = idx === activeStep;
@@ -385,7 +385,7 @@ export function Hero() {
                     onClick={() => jumpToStep(idx)}
                     aria-label={`Aller à l’étape ${step.step} : ${step.label}`}
                     aria-current={isActive ? 'step' : undefined}
-                    className={`inline-flex min-h-8 items-center gap-1.5 px-2 py-1 text-xs tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5915A] ${
+                    className={`inline-flex min-h-8 items-center gap-1.5 px-1 sm:px-2 py-1 text-xs tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5915A] ${
                       isActive
                         ? 'text-[#F2ECE2] font-semibold'
                         : isDone
